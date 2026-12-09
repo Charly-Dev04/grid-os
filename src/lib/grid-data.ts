@@ -221,61 +221,8 @@ export const BRAND_COLORS = [
 
 export const INITIAL_STATE: GridOSState = {
   weeklyOutreachGoal: 50,
-  weeklyOutreachCount: 4,
-  leads: [
-    {
-      id: "lead-1",
-      businessName: "Abarrotes y Mayorista El Sol",
-      contactName: "Don Roberto",
-      phone: "2381234567",
-      city: "Tehuacán",
-      solution: "eleventa",
-      stage: "por_contactar",
-      estimatedValue: 3500,
-      notes: "Usan Eleventa en 2 cajas; cierran domingo para contar bodega.",
-      nextFollowUp: "2026-12-09",
-      createdAt: "2026-12-08",
-    },
-    {
-      id: "lead-2",
-      businessName: "Iron Temple Gym Centro",
-      contactName: "Coach Miguel",
-      phone: "2389876543",
-      city: "Tehuacán",
-      solution: "gym",
-      stage: "video_enviado",
-      estimatedValue: 5200,
-      notes: "Anotan mensualidades en libreta en recepción. Pidió ver demo.",
-      nextFollowUp: "2026-12-10",
-      createdAt: "2026-12-08",
-    },
-    {
-      id: "lead-3",
-      businessName: "Ferretería San Lorenzo",
-      contactName: "Ing. Arturo",
-      phone: "2384567890",
-      city: "Tehuacán",
-      solution: "pos",
-      stage: "diagnostico",
-      estimatedValue: 6800,
-      notes: "Se les cae el internet seguido y manejan crédito/fiado a maestros de obra.",
-      nextFollowUp: "2026-12-11",
-      createdAt: "2026-12-08",
-    },
-    {
-      id: "lead-4",
-      businessName: "Operador Logístico Tehuacán (OLT)",
-      contactName: "Dirección Operativa",
-      phone: "2380000000",
-      city: "Tehuacán",
-      solution: "medida",
-      stage: "cliente",
-      estimatedValue: 28000,
-      notes: "Caso estrella en producción. Regla estricta: confidencialidad interna.",
-      nextFollowUp: "2026-12-15",
-      createdAt: "2026-11-01",
-    },
-  ],
+  weeklyOutreachCount: 0,
+  leads: [],
   reels: [
     {
       id: "reel-1",
@@ -362,7 +309,7 @@ export const INITIAL_STATE: GridOSState = {
   quotes: [],
 };
 
-export const STORAGE_KEY = "grid_os_state_v1";
+export const STORAGE_KEY = "grid_os_state_v2";
 
 export function formatMXN(amount: number): string {
   return new Intl.NumberFormat("es-MX", {

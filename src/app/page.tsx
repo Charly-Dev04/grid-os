@@ -44,6 +44,7 @@ type TabKey = "overview" | "crm" | "quotes" | "content" | "brand";
 type SyncStatus = "local" | "signed-out" | "syncing" | "synced" | "error";
 
 const VALID_TABS: TabKey[] = ["overview", "crm", "quotes", "content", "brand"];
+const DEMO_LEAD_IDS = new Set(["lead-1", "lead-2", "lead-3", "lead-4"]);
 
 const NAV_ITEMS: {
   key: TabKey;
@@ -107,6 +108,7 @@ export default function GridOSPage() {
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pushTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const remoteLoadedRef = useRef(false);
+  const skipNextPushRef = useRef(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const notify = useCallback((msg: string) => {
@@ -167,7 +169,25 @@ export default function GridOSPage() {
     setSyncStatus("syncing");
     pullState(session.user.id).then(async (remote) => {
       if (remote && Array.isArray(remote.leads)) {
-        setState(remote);
+        const cleanedLeads = remote.leads.filter(
+          (l) => !DEMO_LEAD_IDS.has(l.id)
+        );
+        const hadDemoLeads = cleanedLeads.length !== remote.leads.length;
+        const cleanedRemote: GridOSState = hadDemoLeads
+          ? {
+              ...remote,
+              leads: cleanedLeads,
+              weeklyOutreachCount:
+                cleanedLeads.length === 0 && remote.weeklyOutreachCount === 4
+                  ? 0
+                  : remote.weeklyOutreachCount,
+            }
+          : remote;
+
+        if (!hadDemoLeads) {
+          skipNextPushRef.current = true;
+        }
+        setState(cleanedRemote);
         setSyncStatus("synced");
         notify("Datos sincronizados desde la nube");
       } else {
@@ -195,6 +215,10 @@ export default function GridOSPage() {
       // ignore
     }
     if (session && remoteLoadedRef.current) {
+      if (skipNextPushRef.current) {
+        skipNextPushRef.current = false;
+        return;
+      }
       if (pushTimerRef.current) clearTimeout(pushTimerRef.current);
       setSyncStatus("syncing");
       pushTimerRef.current = setTimeout(async () => {

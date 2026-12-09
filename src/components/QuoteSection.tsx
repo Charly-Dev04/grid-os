@@ -42,10 +42,8 @@ export function QuoteSection({
   const nextNumber = String(quotes.length + 1).padStart(3, "0");
   const [mobilePane, setMobilePane] = useState<"edit" | "preview">("edit");
   const [folio, setFolio] = useState(`COT-2026-${nextNumber}`);
-  const [clientBusiness, setClientBusiness] = useState(
-    "Comercializadora Ejemplo"
-  );
-  const [clientContact, setClientContact] = useState("Atención a Gerencia");
+  const [clientBusiness, setClientBusiness] = useState("");
+  const [clientContact, setClientContact] = useState("");
   const [solution, setSolution] = useState<SolutionKey>("eleventa");
   const [deliveryTime, setDeliveryTime] = useState(
     SOLUTIONS.eleventa.defaultDelivery
@@ -579,7 +577,7 @@ export function QuoteSection({
                   {clientBusiness || "Nombre del comercio"}
                 </p>
                 <p className="text-xs text-ink-secondary break-words">
-                  {clientContact}
+                  {clientContact || "Atención a Dirección / Gerencia"}
                 </p>
               </div>
               <div className="sm:text-right">
