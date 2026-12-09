@@ -1,26 +1,227 @@
 @import "tailwindcss";
 
+/*
+  Grid OS — iOS-inspired dark design tokens
+  Based on Apple HIG dark-mode system backgrounds & label colors,
+  with Grid.mx brand green as the single tint color.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primitives (Apple HIG dark system palette) */
+  --ios-bg: #000000;               /* systemBackground (dark) */
+  --ios-bg-2: #1c1c1e;             /* secondarySystemBackground */
+  --ios-bg-3: #2c2c2e;             /* tertiarySystemBackground */
+  --ios-fill: rgba(118, 118, 128, 0.24); /* tertiarySystemFill */
+  --ios-separator: rgba(84, 84, 88, 0.6);
+  --ios-separator-strong: rgba(120, 120, 128, 0.7);
+  --ios-label: #ffffff;
+  --ios-label-2: rgba(235, 235, 245, 0.78); /* ~11:1 on #1c1c1e */
+  --ios-label-3: rgba(235, 235, 245, 0.6);  /* ~7:1 on #000, ~5.6:1 on #1c1c1e */
+  --grid-green: #4ade80;           /* brand tint, 11.7:1 on #000 */
+  --grid-green-pressed: #22c55e;
+
+  /* Semantic tokens consumed by Tailwind utilities */
+  --canvas: var(--ios-bg);
+  --sidebar: #0d0d0f;
+  --surface: var(--ios-bg-2);
+  --surface-raised: var(--ios-bg-3);
+  --border-subtle: var(--ios-separator);
+  --border-strong: var(--ios-separator-strong);
+  --brand: var(--grid-green);
+  --brand-strong: var(--grid-green-pressed);
+  --ink: var(--ios-label);
+  --ink-secondary: var(--ios-label-2);
+  --ink-muted: var(--ios-label-3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-elevated: var(--surface-raised);
+  --color-fill: var(--ios-fill);
+  --color-subtle: var(--border-subtle);
+  --color-strong: var(--border-strong);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-jakarta),
+    "Segoe UI", system-ui, sans-serif;
+  line-height: 1.47;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.022em;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+/* iOS-like pressed feedback for every tappable element */
+button:not(:disabled):active,
+a:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease-out;
+}
+
+button,
+a {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: 160ms;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* prevents iOS Safari zoom-on-focus */
+}
+
+@media (min-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+  }
+}
+
+select,
+select option {
+  background-color: var(--ios-bg-2);
+  color: var(--ink);
+}
+
+/* Numbers: SF-style tabular figures */
+.font-mono-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Floating translucent bar material (Liquid Glass-like, only on chrome) */
+.ios-material {
+  background-color: rgba(22, 22, 24, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ios-material {
+    background-color: #161618;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.safe-bottom-nav {
+  padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
+}
+
+.safe-main-pad {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .safe-main-pad {
+    padding-bottom: 0;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.36);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    background: #0a0a0a !important;
+    color: #f8fafc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #quote-print-sheet {
+    display: block !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 18mm !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #0a0a0a !important;
+  }
 }
