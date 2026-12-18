@@ -653,7 +653,8 @@ export function QuoteSection({
                 <p className="font-semibold text-ink">
                   Ing. Carlos Olaya Gutiérrez
                 </p>
-                <p>Fundador · Grid.mx Consultoría Tecnológica</p>
+                <p>Co-Fundador · Grid.mx Consultoría Tecnológica</p>
+                <p className="text-[11px] text-ink-muted">Dirección: Ing. Carlos Olaya, Ing. Óscar Landeta &amp; Asociados</p>
               </div>
               <div className="sm:text-right font-mono-num">
                 <p>gridmx.net · @gridmx_</p>

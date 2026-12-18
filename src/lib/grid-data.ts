@@ -196,7 +196,7 @@ export function buildWhatsAppUrl(lead: Lead): string {
   } else if (lead.solution === "pos") {
     body = `${greeting} Soy Carlos Olaya de Grid.mx (Consultoría Tecnológica). Vi ${lead.businessName} y quería preguntarle cómo llevan hoy sus cortes de caja, inventario y fiados. Implementamos un Punto de Venta que trabaja 100% sin internet y calcula cuánto dinero real tiene en mercancía. ¿Gusta que le comparta un video de 40 segundos?`;
   } else {
-    body = `${greeting} Soy Carlos Olaya, fundador de Grid.mx (somos los desarrolladores detrás de sistemas operativos en Tehuacán como OLT Envíos). Ofrecemos un diagnóstico tecnológico gratuito de 10 minutos para negocios cuya operación ya rebasó el Excel. ¿Le gustaría agendar una llamada breve esta semana para ${lead.businessName}?`;
+    body = `${greeting} Soy Carlos Olaya, co-fundador de Grid.mx (somos los desarrolladores detrás de sistemas operativos en Tehuacán como OLT Envíos). Ofrecemos un diagnóstico tecnológico gratuito de 10 minutos para negocios cuya operación ya rebasó el Excel. ¿Le gustaría agendar una llamada breve esta semana para ${lead.businessName}?`;
   }
 
   const encoded = encodeURIComponent(body);
